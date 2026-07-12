@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Explorers Academy — Digital Marketing Admission Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#141a2e;
+    --navy:#1b2a4a;
+    --navy-deep:#0d1424;
+    --paper:#f7f4ec;
+    --paper-2:#efe9db;
+    --gold:#bd8a2e;
+    --gold-light:#e3c072;
+    --green:#2e7d5b;
+    --green-bg:#e5f2ea;
+    --red:#b23b3b;
+    --red-bg:#fbe9e7;
+    --line: rgba(20,26,46,0.14);
+    --shadow: 0 20px 40px -20px rgba(13,20,36,0.35);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(189,138,46,0.08), transparent 40%),
+      var(--paper);
+    color:var(--ink);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:820px;
+    margin:0 auto;
+    padding:28px 20px 60px;
+  }
+  h1,h2,h3{font-family:'Fraunces',serif; margin:0;}
+
+  /* -------- compass mark -------- */
+  .mark{
+    width:46px;height:46px;flex:none;
+    border-radius:50%;
+    background:var(--navy-deep);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow: inset 0 0 0 1px rgba(227,192,114,0.35);
+  }
+  .mark svg{width:26px;height:26px;}
+
+  .brandrow{display:flex;align-items:center;gap:14px;margin-bottom:6px;}
+  .brand-eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--gold); font-weight:700;
+  }
+  .brand-title{font-size:20px;font-weight:600;color:var(--navy-deep);}
+
+  /* -------- screens -------- */
+  .screen{display:none;}
+  .screen.active{display:block; animation:rise .5s ease both;}
+  @keyframes rise{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+
+  /* ===== GATE ===== */
+  .gate-card{
+    background:var(--navy-deep);
+    color:var(--paper);
+    border-radius:20px;
+    padding:44px 34px;
+    box-shadow:var(--shadow);
+    position:relative;
+    overflow:hidden;
+  }
+  .gate-card::before{
+    content:"";position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 85% -10%, rgba(227,192,114,0.18), transparent 55%);
+    pointer-events:none;
+  }
+  .gate-eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--gold-light); margin-bottom:14px;
+  }
+  .gate-title{font-size:clamp(28px,5vw,38px); line-height:1.15; color:#fff; font-weight:600; max-width:520px;}
+  .gate-sub{color:rgba(247,244,236,0.72); font-size:15px; margin-top:12px; max-width:480px; line-height:1.55;}
+
+  .gate-stats{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:rgba(255,255,255,0.12);
+    border-radius:12px; overflow:hidden; margin:30px 0 32px;
+  }
+  .gate-stat{background:rgba(255,255,255,0.04); padding:14px 10px; text-align:center;}
+  .gate-stat b{display:block; font-family:'Fraunces',serif; font-size:22px; color:var(--gold-light);}
+  .gate-stat span{font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; color:rgba(247,244,236,0.6);}
+
+  .field-label{
+    font-size:12.5px; font-weight:600; color:var(--gold-light);
+    text-transform:uppercase; letter-spacing:.06em; display:block; margin-bottom:8px;
+  }
+  #studentName{
+    width:100%; padding:15px 16px; font-size:16px; font-family:'Inter',sans-serif;
+    border-radius:10px; border:1px solid rgba(255,255,255,0.18);
+    background:rgba(255,255,255,0.06); color:#fff; outline:none;
+  }
+  #studentName::placeholder{color:rgba(247,244,236,0.4);}
+  #studentName:focus{border-color:var(--gold-light); background:rgba(255,255,255,0.1);}
+  .name-error{color:#f2a7a7; font-size:13px; margin-top:8px; display:none;}
+
+  .btn{
+    appearance:none; border:none; cursor:pointer;
+    font-family:'Inter',sans-serif; font-weight:700; font-size:15px;
+    border-radius:10px; padding:15px 26px;
+    display:inline-flex; align-items:center; gap:8px; justify-content:center;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn:active{transform:scale(0.98);}
+  .btn-gold{background:var(--gold-light); color:var(--navy-deep);}
+  .btn-gold:hover{background:#efd28f;}
+  .btn-block{width:100%; margin-top:22px;}
+  .btn-outline{background:transparent; border:1.5px solid var(--line); color:var(--navy);}
+  .btn-outline:hover{border-color:var(--navy); background:rgba(27,42,74,0.05);}
+  .btn-navy{background:var(--navy-deep); color:#fff;}
+  .btn-navy:hover{background:#182236;}
+  .btn:disabled{opacity:.4; cursor:not-allowed;}
+
+  .instructions{
+    margin-top:26px; background:var(--paper-2); border-radius:14px; padding:20px 22px;
+    border:1px solid var(--line);
+  }
+  .instructions h3{font-size:14px; text-transform:uppercase; letter-spacing:.06em; color:var(--navy); margin-bottom:10px; font-family:'Inter',sans-serif; font-weight:700;}
+  .instructions ul{margin:0; padding-left:18px; font-size:14px; line-height:1.75; color:#3a4256;}
+
+  /* ===== QUIZ ===== */
+  .quiz-header{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:18px; gap:14px; flex-wrap:wrap;
+  }
+  .timer{
+    font-family:'JetBrains Mono',monospace; font-weight:700; font-size:18px;
+    background:var(--navy-deep); color:var(--gold-light);
+    padding:9px 16px; border-radius:9px; letter-spacing:.03em;
+    display:flex; align-items:center; gap:8px; min-width:96px; justify-content:center;
+  }
+  .timer.low{color:#f2a7a7; background:#2a1414;}
+  .timer svg{width:15px;height:15px;}
+
+  .progress-track{
+    height:6px; background:var(--paper-2); border-radius:6px; overflow:hidden; margin-bottom:22px;
+    border:1px solid var(--line);
+  }
+  .progress-fill{height:100%; background:linear-gradient(90deg,var(--gold),var(--gold-light)); width:0%; transition:width .35s ease;}
+
+  .q-card{
+    background:#fff; border:1px solid var(--line); border-radius:16px;
+    padding:30px 28px; box-shadow:var(--shadow);
+  }
+  .q-eyebrow{
+    display:flex; align-items:center; gap:10px; margin-bottom:16px;
+  }
+  .section-tag{
+    font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--gold);
+    background:#fbf3e2; border:1px solid #ecd9ab; padding:4px 10px; border-radius:20px;
+  }
+  .q-count{font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#7a8199;}
+  .q-text{font-size:20px; line-height:1.5; font-weight:600; color:var(--navy-deep); margin-bottom:22px;}
+
+  .options{display:grid; gap:11px;}
+  .option{
+    display:flex; align-items:center; gap:14px;
+    border:1.5px solid var(--line); border-radius:11px; padding:14px 16px;
+    cursor:pointer; background:#fff; transition:border-color .15s, background .15s;
+  }
+  .option:hover{border-color:var(--gold-light); background:#fdfaf3;}
+  .option.selected{border-color:var(--gold); background:#fbf3e2;}
+  .option-letter{
+    width:30px;height:30px; border-radius:50%; border:1.5px solid var(--line);
+    display:flex; align-items:center; justify-content:center; flex:none;
+    font-weight:700; font-size:13px; color:var(--navy); font-family:'JetBrains Mono',monospace;
+    background:var(--paper);
+  }
+  .option.selected .option-letter{background:var(--gold); border-color:var(--gold); color:#fff;}
+  .option-text{font-size:15px; color:var(--ink); line-height:1.4;}
+
+  .nav-row{display:flex; justify-content:space-between; align-items:center; margin-top:22px; gap:12px;}
+  .nav-row .btn{flex:none;}
+  .nav-mid{font-size:13px; color:#7a8199; font-family:'JetBrains Mono',monospace;}
+
+  /* palette */
+  .palette-toggle{
+    display:none; width:100%; margin-top:16px;
+  }
+  .palette{
+    margin-top:22px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px;
+  }
+  .palette h3{font-size:12.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--navy); margin-bottom:14px; font-family:'Inter',sans-serif; font-weight:700;}
+  .palette-grid{display:grid; grid-template-columns:repeat(10,1fr); gap:7px;}
+  .p-btn{
+    aspect-ratio:1; border-radius:7px; border:1.5px solid var(--line); background:var(--paper);
+    font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; color:#5a617a;
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+  }
+  .p-btn.answered{background:#fbf3e2; border-color:var(--gold-light); color:var(--gold);}
+  .p-btn.current{background:var(--navy-deep); border-color:var(--navy-deep); color:var(--gold-light);}
+  .legend{display:flex; gap:16px; margin-top:14px; flex-wrap:wrap;}
+  .legend span{font-size:11.5px; color:#7a8199; display:flex; align-items:center; gap:6px;}
+  .dot{width:10px;height:10px;border-radius:3px; display:inline-block;}
+
+  /* ===== RESULTS ===== */
+  .score-hero{
+    background:var(--navy-deep); border-radius:20px; padding:40px 30px; text-align:center;
+    color:#fff; box-shadow:var(--shadow); position:relative; overflow:hidden;
+  }
+  .score-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% -20%, rgba(227,192,114,0.2), transparent 60%);}
+  .score-ring-wrap{position:relative; width:180px; height:180px; margin:10px auto 8px;}
+  .score-ring-wrap svg{transform:rotate(-90deg);}
+  .score-ring-bg{fill:none; stroke:rgba(255,255,255,0.12); stroke-width:12;}
+  .score-ring-fill{fill:none; stroke:var(--gold-light); stroke-width:12; stroke-linecap:round; transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1);}
+  .score-num{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .score-num b{font-family:'Fraunces',serif; font-size:44px; line-height:1;}
+  .score-num span{font-size:11.5px; color:rgba(247,244,236,0.65); text-transform:uppercase; letter-spacing:.06em; margin-top:4px;}
+  .score-name{font-size:15px; color:rgba(247,244,236,0.75); margin-top:6px;}
+  .score-verdict{
+    display:inline-block; margin-top:16px; padding:7px 18px; border-radius:20px;
+    font-size:13px; font-weight:700; letter-spacing:.03em;
+  }
+
+  .breakdown{margin-top:28px; display:grid; gap:12px;}
+  .b-row{
+    background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 20px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .b-left b{font-size:14.5px; color:var(--navy-deep); font-family:'Fraunces',serif;}
+  .b-left div{font-size:12px; color:#8b91a6; margin-top:2px;}
+  .b-bar-track{flex:1; height:8px; background:var(--paper-2); border-radius:6px; overflow:hidden; max-width:180px;}
+  .b-bar-fill{height:100%; background:var(--green); border-radius:6px;}
+  .b-score{font-family:'JetBrains Mono',monospace; font-weight:700; font-size:14px; color:var(--navy); min-width:48px; text-align:right;}
+
+  .review-toggle{margin-top:26px;}
+  .review{margin-top:18px; display:none; gap:12px; grid-template-columns:1fr;}
+  .review.open{display:grid;}
+  .r-item{background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px;}
+  .r-top{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;}
+  .r-q{font-size:14.5px; font-weight:600; color:var(--navy-deep);}
+  .r-tag{font-size:11px; font-weight:700; padding:3px 9px; border-radius:20px; text-transform:uppercase; letter-spacing:.04em; flex:none;}
+  .r-tag.correct{background:var(--green-bg); color:var(--green);}
+  .r-tag.wrong{background:var(--red-bg); color:var(--red);}
+  .r-tag.skip{background:var(--paper-2); color:#7a8199;}
+  .r-line{font-size:13.5px; color:#565d75; margin-top:3px;}
+  .r-line b{color:var(--ink);}
+
+  .result-actions{display:flex; gap:12px; margin-top:28px; flex-wrap:wrap;}
+  .result-actions .btn{flex:1; min-width:150px;}
+
+  footer{text-align:center; margin-top:34px; font-size:12px; color:#9298ab;}
+
+  @media (max-width:600px){
+    .wrap{padding:18px 14px 50px;}
+    .gate-card{padding:32px 22px;}
+    .gate-stats{grid-template-columns:repeat(2,1fr);}
+    .q-card{padding:24px 18px;}
+    .q-text{font-size:17.5px;}
+    .palette-grid{grid-template-columns:repeat(6,1fr);}
+    .nav-row{flex-wrap:wrap;}
+    .nav-row .btn{flex:1; min-width:110px;}
+    .nav-mid{order:3; width:100%; text-align:center; margin-top:4px;}
+    .score-ring-wrap{width:150px;height:150px;}
+    .score-num b{font-size:36px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brandrow">
+    <div class="mark">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="9.5" stroke="#e3c072" stroke-width="1.3"/>
+        <path d="M15.5 8.5L12.8 12.8L9.2 15.5L11.9 11.2L15.5 8.5Z" fill="#e3c072"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-eyebrow">The Explorers Academy · Sanghar</div>
+      <div class="brand-title">Digital Marketing Admission Test</div>
+    </div>
+  </div>
+
+  <!-- ================= GATE SCREEN ================= -->
+  <section id="gate" class="screen active">
+    <div class="gate-card">
+      <div class="gate-eyebrow">Admission Assessment · 50 Questions</div>
+      <h1 class="gate-title">Chart your course before you set sail.</h1>
+      <p class="gate-sub">Four sections stand between you and admission: English, Computer Basics, Internet &amp; Digital Marketing, and Intelligence. One mark each, no negative marking, fifty minutes on the clock.</p>
+
+      <div class="gate-stats">
+        <div class="gate-stat"><b>50</b><span>Questions</span></div>
+        <div class="gate-stat"><b>50</b><span>Minutes</span></div>
+        <div class="gate-stat"><b>4</b><span>Sections</span></div>
+        <div class="gate-stat"><b>0</b><span>Negative marks</span></div>
+      </div>
+
+      <label class="field-label" for="studentName">Enter your full name to begin</label>
+      <input type="text" id="studentName" placeholder="e.g. Ayesha Khan" autocomplete="off">
+      <div class="name-error" id="nameError">Please enter your name to start the test.</div>
+
+      <button class="btn btn-gold btn-block" id="startBtn">Begin Test →</button>
+    </div>
+
+    <div class="instructions">
+      <h3>Before you begin</h3>
+      <ul>
+        <li>Choose the single correct option (A, B, C, or D) for each question.</li>
+        <li>Each question carries 1 mark — there is no penalty for a wrong answer.</li>
+        <li>Use the question palette to jump between questions and revisit any you've skipped.</li>
+        <li>The test auto-submits when the 50-minute timer reaches zero, so pace yourself.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= QUIZ SCREEN ================= -->
+  <section id="quiz" class="screen">
+    <div class="quiz-header">
+      <div class="nav-mid" id="candidateLabel"></div>
+      <div class="timer" id="timer">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span id="timerText">50:00</span>
+      </div>
+    </div>
+
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="q-card">
+      <div class="q-eyebrow">
+        <span class="section-tag" id="sectionTag">Section A</span>
+        <span class="q-count" id="qCount">Question 1 of 50</span>
+      </div>
+      <div class="q-text" id="qText">Loading question…</div>
+      <div class="options" id="optionsWrap"></div>
+
+      <div class="nav-row">
+        <button class="btn btn-outline" id="prevBtn">← Back</button>
+        <span class="nav-mid" id="answeredCount">0 of 50 answered</span>
+        <button class="btn btn-navy" id="nextBtn">Next →</button>
+      </div>
+    </div>
+
+    <button class="btn btn-outline palette-toggle" id="paletteToggle">Show question map</button>
+
+    <div class="palette" id="paletteBox">
+      <h3>Question Map</h3>
+      <div class="palette-grid" id="paletteGrid"></div>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--navy-deep)"></i> Current</span>
+        <span><i class="dot" style="background:#fbf3e2;border:1px solid var(--gold-light)"></i> Answered</span>
+        <span><i class="dot" style="background:var(--paper);border:1px solid var(--line)"></i> Unanswered</span>
+      </div>
+      <button class="btn btn-navy btn-block" id="submitBtn">Submit Test</button>
+    </div>
+  </section>
+
+  <!-- ================= RESULTS SCREEN ================= -->
+  <section id="results" class="screen">
+    <div class="score-hero">
+      <div class="gate-eyebrow">Assessment Complete</div>
+      <div class="score-ring-wrap">
+        <svg width="180" height="180" viewBox="0 0 180 180">
+          <circle class="score-ring-bg" cx="90" cy="90" r="78"/>
+          <circle class="score-ring-fill" id="scoreRing" cx="90" cy="90" r="78" stroke-dasharray="490" stroke-dashoffset="490"/>
+        </svg>
+        <div class="score-num"><b id="scorePercent">0%</b><span>Score</span></div>
+      </div>
+      <div class="score-name" id="resultName">—</div>
+      <div class="score-verdict" id="verdict">—</div>
+    </div>
+
+    <div class="breakdown" id="breakdown"></div>
+
+    <button class="btn btn-outline btn-block review-toggle" id="reviewToggle">Show full answer review</button>
+    <div class="review" id="reviewList"></div>
+
+    <div class="result-actions">
+      <button class="btn btn-navy" id="printBtn">Print / Save Result</button>
+      <button class="btn btn-outline" id="retakeBtn">Retake Test</button>
+    </div>
+
+    <footer>The Explorers Academy, Sanghar — Digital Marketing Admission Test</footer>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------------------------------------------------------------
+  // DATA
+  // ---------------------------------------------------------------
+  const RAW = [
+    ["A","Choose the correct sentence.",["He go to school.","He goes to school.","He going to school.","He gone to school."],"B"],
+    ["A","I ___ a student.",["is","are","am","be"],"C"],
+    ["A","They ___ football every Sunday.",["plays","play","playing","played"],"B"],
+    ["A","She ___ English every day.",["study","studies","studying","studied"],"B"],
+    ["A","Which word is a noun?",["Run","Teacher","Quickly","Beautiful"],"B"],
+    ["A","Opposite of 'Happy' is:",["Angry","Sad","Fast","Strong"],"B"],
+    ["A","___ Apple",["A","An","The","No article"],"B"],
+    ["A","Which sentence is correct?",["She are my sister.","She is my sister.","She am my sister.","She be my sister."],"B"],
+    ["A","Which word is spelled correctly?",["Computar","Computor","Computer","Compuuter"],"C"],
+    ["A","Question mark is:",[".","?","!",","],"B"],
+
+    ["B","CPU stands for:",["Central Processing Unit","Central Power Unit","Computer Program Unit","Computer Process Utility"],"A"],
+    ["B","Typing device:",["Mouse","Keyboard","Printer","Scanner"],"B"],
+    ["B","Displays information:",["Monitor","Mouse","Keyboard","Speaker"],"A"],
+    ["B","Prints documents:",["Scanner","Printer","Mouse","CPU"],"B"],
+    ["B","MS Word is used for:",["Typing documents","Editing videos","Games","Browsing"],"A"],
+    ["B","MS Excel is used for:",["Presentations","Calculations","Music","Videos"],"B"],
+    ["B","Save shortcut:",["Ctrl+C","Ctrl+V","Ctrl+S","Ctrl+X"],"C"],
+    ["B","Copy shortcut:",["Ctrl+C","Ctrl+V","Ctrl+Z","Ctrl+P"],"A"],
+    ["B","Web browser:",["Chrome","Paint","Word","Excel"],"A"],
+    ["B","Email is for:",["Sending messages","Printing","Drawing","Gaming"],"A"],
+    ["B","Operating System:",["Windows","Facebook","WhatsApp","YouTube"],"A"],
+    ["B","Stores data:",["Hard Disk","Mouse","Speaker","Keyboard"],"A"],
+    ["B","Laptop is:",["Portable Computer","Printer","Camera","TV"],"A"],
+    ["B","Internet is used for:",["Communication","Cooking","Washing","Driving"],"A"],
+    ["B","Moves cursor:",["Mouse","Monitor","Speaker","Printer"],"A"],
+
+    ["C","Google is a:",["Search Engine","Printer","Game","Calculator"],"A"],
+    ["C","Facebook is a:",["Social Media Platform","Browser","Search Engine","Operating System"],"A"],
+    ["C","YouTube is used for:",["Watching Videos","Typing","Printing","Scanning"],"A"],
+    ["C","WhatsApp is for:",["Messaging","Painting","Gaming","Printing"],"A"],
+    ["C","Instagram is for:",["Photos & Videos","Typing","Calculations","Printing"],"A"],
+    ["C","Digital Marketing means:",["Marketing using the Internet","Farming","Teaching","Driving"],"A"],
+    ["C","Customer is:",["Buyer","Seller","Teacher","Driver"],"A"],
+    ["C","Logo represents:",["Brand Identity","Keyboard","Printer","Password"],"A"],
+    ["C","Online shopping means:",["Buying on the Internet","Buying from shop only","Reading books","Watching TV"],"A"],
+    ["C","Online shopping website:",["Daraz","Word","Paint","Excel"],"A"],
+    ["C","Gmail is used for:",["Email","Gaming","Printing","Drawing"],"A"],
+    ["C","Canva is used for:",["Graphic Design","Programming","Music","Typing"],"A"],
+    ["C","Owner of YouTube:",["Google","Apple","Microsoft","Samsung"],"A"],
+    ["C","SEO stands for:",["Search Engine Optimization","Social Engine Office","Search Easy Online","Smart Engine Option"],"A"],
+    ["C","Important skill:",["Communication","Sleeping","Fighting","Ignoring Customers"],"A"],
+
+    ["D","2, 4, 6, 8, __",["9","10","12","14"],"B"],
+    ["D","5, 10, 15, 20, __",["22","25","30","35"],"B"],
+    ["D","Odd one out:",["Apple","Mango","Banana","Car"],"D"],
+    ["D","Odd one out:",["Cat","Cow","Lion","Chair"],"D"],
+    ["D","Day after Wednesday:",["Thursday","Friday","Tuesday","Sunday"],"A"],
+    ["D","Largest number:",["45","67","89","78"],"C"],
+    ["D","A, C, E, G, __",["H","I","J","K"],"B"],
+    ["D","Ali is taller than Ahmed; Ahmed is taller than Bilal. Who is tallest?",["Ahmed","Bilal","Ali","Cannot Say"],"C"],
+    ["D","Three-sided shape:",["Circle","Square","Triangle","Rectangle"],"C"],
+    ["D","First alphabet:",["D","C","A","B"],"C"],
+  ];
+
+  const SECTION_NAMES = {
+    A: "Section A — English",
+    B: "Section B — Computer",
+    C: "Section C — Internet & Digital Marketing",
+    D: "Section D — Intelligence"
+  };
+
+  const LETTERS = ["A","B","C","D"];
+  const questions = RAW.map((row, i) => ({
+    id: i + 1,
+    section: row[0],
+    text: row[1],
+    options: row[2],
+    answer: row[3]
+  }));
+
+  const TOTAL = questions.length;
+  const TIME_LIMIT = 50 * 60; // seconds
+
+  // ---------------------------------------------------------------
+  // STATE
+  // ---------------------------------------------------------------
+  let studentName = "";
+  let current = 0;
+  let answers = new Array(TOTAL).fill(null); // stores letter or null
+  let timeLeft = TIME_LIMIT;
+  let timerHandle = null;
+  let submitted = false;
+
+  // ---------------------------------------------------------------
+  // ELEMENTS
+  // ---------------------------------------------------------------
+  const gateScreen = document.getElementById('gate');
+  const quizScreen = document.getElementById('quiz');
+  const resultsScreen = document.getElementById('results');
+
+  const nameInput = document.getElementById('studentName');
+  const nameError = document.getElementById('nameError');
+  const startBtn = document.getElementById('startBtn');
+
+  const candidateLabel = document.getElementById('candidateLabel');
+  const timerText = document.getElementById('timerText');
+  const timerBox = document.getElementById('timer');
+  const progressFill = document.getElementById('progressFill');
+
+  const sectionTag = document.getElementById('sectionTag');
+  const qCount = document.getElementById('qCount');
+  const qText = document.getElementById('qText');
+  const optionsWrap = document.getElementById('optionsWrap');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const answeredCount = document.getElementById('answeredCount');
+
+  const paletteGrid = document.getElementById('paletteGrid');
+  const paletteToggle = document.getElementById('paletteToggle');
+  const paletteBox = document.getElementById('paletteBox');
+  const submitBtn = document.getElementById('submitBtn');
+
+  const scoreRing = document.getElementById('scoreRing');
+  const scorePercent = document.getElementById('scorePercent');
+  const resultName = document.getElementById('resultName');
+  const verdict = document.getElementById('verdict');
+  const breakdown = document.getElementById('breakdown');
+  const reviewToggle = document.getElementById('reviewToggle');
+  const reviewList = document.getElementById('reviewList');
+  const printBtn = document.getElementById('printBtn');
+  const retakeBtn = document.getElementById('retakeBtn');
+
+  function showScreen(el){
+    [gateScreen, quizScreen, resultsScreen].forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  // ---------------------------------------------------------------
+  // GATE
+  // ---------------------------------------------------------------
+  function startTest(){
+    const name = nameInput.value.trim();
+    if(!name){
+      nameError.style.display = 'block';
+      nameInput.focus();
+      return;
+    }
+    nameError.style.display = 'none';
+    studentName = name;
+    candidateLabel.textContent = "Candidate: " + studentName;
+    buildPalette();
+    renderQuestion();
+    startTimer();
+    showScreen(quizScreen);
+  }
+  startBtn.addEventListener('click', startTest);
+  nameInput.addEventListener('keydown', e => { if(e.key === 'Enter') startTest(); });
+
+  // ---------------------------------------------------------------
+  // TIMER
+  // ---------------------------------------------------------------
+  function formatTime(s){
+    const m = Math.floor(s/60).toString().padStart(2,'0');
+    const sec = (s%60).toString().padStart(2,'0');
+    return m + ":" + sec;
+  }
+  function startTimer(){
+    timerText.textContent = formatTime(timeLeft);
+    timerHandle = setInterval(() => {
+      timeLeft--;
+      timerText.textContent = formatTime(timeLeft);
+      if(timeLeft <= 60){ timerBox.classList.add('low'); }
+      if(timeLeft <= 0){
+        clearInterval(timerHandle);
+        submitTest(true);
+      }
+    }, 1000);
+  }
+
+  // ---------------------------------------------------------------
+  // QUESTION RENDERING
+  // ---------------------------------------------------------------
+  function renderQuestion(){
+    const q = questions[current];
+    sectionTag.textContent = SECTION_NAMES[q.section].split(' — ')[0];
+    qCount.textContent = "Question " + (current+1) + " of " + TOTAL;
+    qText.textContent = q.text;
+
+    optionsWrap.innerHTML = '';
+    q.options.forEach((opt, idx) => {
+      const letter = LETTERS[idx];
+      const div = document.createElement('div');
+      div.className = 'option' + (answers[current] === letter ? ' selected' : '');
+      div.innerHTML = '<span class="option-letter">' + letter + '</span><span class="option-text">' + opt + '</span>';
+      div.addEventListener('click', () => selectAnswer(letter));
+      optionsWrap.appendChild(div);
+    });
+
+    prevBtn.disabled = current === 0;
+    nextBtn.textContent = current === TOTAL - 1 ? 'Review & Submit →' : 'Next →';
+
+    updateProgress();
+    updatePalette();
+  }
+
+  function selectAnswer(letter){
+    answers[current] = letter;
+    renderQuestion();
+  }
+
+  function updateProgress(){
+    const answeredN = answers.filter(a => a !== null).length;
+    progressFill.style.width = ((current+1)/TOTAL*100) + '%';
+    answeredCount.textContent = answeredN + " of " + TOTAL + " answered";
+  }
+
+  prevBtn.addEventListener('click', () => {
+    if(current > 0){ current--; renderQuestion(); }
+  });
+  nextBtn.addEventListener('click', () => {
+    if(current < TOTAL - 1){
+      current++;
+      renderQuestion();
+    } else {
+      attemptSubmit();
+    }
+  });
+
+  // ---------------------------------------------------------------
+  // PALETTE
+  // ---------------------------------------------------------------
+  function buildPalette(){
+    paletteGrid.innerHTML = '';
+    for(let i=0;i<TOTAL;i++){
+      const btn = document.createElement('button');
+      btn.className = 'p-btn';
+      btn.textContent = (i+1);
+      btn.addEventListener('click', () => { current = i; renderQuestion(); });
+      paletteGrid.appendChild(btn);
+    }
+    paletteToggle.addEventListener('click', () => {
+      const isHidden = paletteBox.style.display === 'none';
+      paletteBox.style.display = isHidden ? 'block' : 'none';
+      paletteToggle.textContent = isHidden ? 'Hide question map' : 'Show question map';
+    });
+    function checkWidth(){
+      if(window.innerWidth < 640){
+        paletteToggle.style.display = 'block';
+        paletteBox.style.display = 'none';
+        paletteToggle.textContent = 'Show question map';
+      } else {
+        paletteToggle.style.display = 'none';
+        paletteBox.style.display = 'block';
+      }
+    }
+    checkWidth();
+    window.addEventListener('resize', checkWidth);
+  }
+  function updatePalette(){
+    const btns = paletteGrid.children;
+    for(let i=0;i<TOTAL;i++){
+      btns[i].classList.remove('answered','current');
+      if(answers[i] !== null) btns[i].classList.add('answered');
+      if(i === current) btns[i].classList.add('current');
+    }
+  }
+
+  function attemptSubmit(){
+    const unanswered = answers.filter(a => a === null).length;
+    if(unanswered > 0){
+      const ok = confirm(unanswered + " question(s) are still unanswered. Submit anyway?");
+      if(!ok) return;
+    }
+    submitTest(false);
+  }
+  submitBtn.addEventListener('click', attemptSubmit);
+
+  // ---------------------------------------------------------------
+  // SUBMIT & RESULTS
+  // ---------------------------------------------------------------
+  function submitTest(auto){
+    if(submitted) return;
+    submitted = true;
+    clearInterval(timerHandle);
+
+    let correct = 0;
+    const sectionStats = { A:{c:0,t:0}, B:{c:0,t:0}, C:{c:0,t:0}, D:{c:0,t:0} };
+    questions.forEach((q, i) => {
+      sectionStats[q.section].t++;
+      if(answers[i] === q.answer){
+        correct++;
+        sectionStats[q.section].c++;
+      }
+    });
+
+    const pct = Math.round(correct / TOTAL * 100);
+    resultName.textContent = studentName + (auto ? " · Time expired" : "");
+    scorePercent.textContent = pct + "%";
+
+    const circumference = 2 * Math.PI * 78;
+    scoreRing.setAttribute('stroke-dasharray', circumference);
+    setTimeout(() => {
+      scoreRing.style.strokeDashoffset = circumference - (circumference * pct/100);
+    }, 100);
+
+    let verdictText, verdictBg, verdictColor;
+    if(pct >= 80){ verdictText = "Excellent — Strong Admit"; verdictBg = "#e5f2ea"; verdictColor = "#2e7d5b"; }
+    else if(pct >= 60){ verdictText = "Good — Recommended"; verdictBg = "#fbf3e2"; verdictColor = "#bd8a2e"; }
+    else if(pct >= 40){ verdictText = "Fair — Borderline"; verdictBg = "#fbf3e2"; verdictColor = "#bd8a2e"; }
+    else { verdictText = "Needs Improvement"; verdictBg = "#fbe9e7"; verdictColor = "#b23b3b"; }
+    verdict.textContent = verdictText;
+    verdict.style.background = verdictBg;
+    verdict.style.color = verdictColor;
+
+    breakdown.innerHTML = '';
+    Object.keys(SECTION_NAMES).forEach(key => {
+      const s = sectionStats[key];
+      const spct = Math.round(s.c/s.t*100);
+      const row = document.createElement('div');
+      row.className = 'b-row';
+      row.innerHTML =
+        '<div class="b-left"><b>' + SECTION_NAMES[key] + '</b><div>' + s.t + ' questions</div></div>' +
+        '<div class="b-bar-track"><div class="b-bar-fill" style="width:' + spct + '%"></div></div>' +
+        '<div class="b-score">' + s.c + '/' + s.t + '</div>';
+      breakdown.appendChild(row);
+    });
+
+    reviewList.innerHTML = '';
+    questions.forEach((q, i) => {
+      const given = answers[i];
+      const isCorrect = given === q.answer;
+      const tagClass = given === null ? 'skip' : (isCorrect ? 'correct' : 'wrong');
+      const tagText = given === null ? 'Skipped' : (isCorrect ? 'Correct' : 'Incorrect');
+      const item = document.createElement('div');
+      item.className = 'r-item';
+      const givenText = given ? (LETTERS.indexOf(given) > -1 ? q.options[LETTERS.indexOf(given)] : '') : '—';
+      const correctText = q.options[LETTERS.indexOf(q.answer)];
+      item.innerHTML =
+        '<div class="r-top"><span class="r-q">Q' + (i+1) + '. ' + q.text + '</span>' +
+        '<span class="r-tag ' + tagClass + '">' + tagText + '</span></div>' +
+        '<div class="r-line">Your answer: <b>' + (given ? given + ' — ' + givenText : 'Not answered') + '</b></div>' +
+        (isCorrect ? '' : '<div class="r-line">Correct answer: <b>' + q.answer + ' — ' + correctText + '</b></div>');
+      reviewList.appendChild(item);
+    });
+
+    showScreen(resultsScreen);
+  }
+
+  reviewToggle.addEventListener('click', () => {
+    const open = reviewList.classList.toggle('open');
+    reviewToggle.textContent = open ? 'Hide full answer review' : 'Show full answer review';
+  });
+
+  printBtn.addEventListener('click', () => window.print());
+
+  retakeBtn.addEventListener('click', () => {
+    current = 0;
+    answers = new Array(TOTAL).fill(null);
+    timeLeft = TIME_LIMIT;
+    submitted = false;
+    timerBox.classList.remove('low');
+    nameInput.value = '';
+    showScreen(gateScreen);
+  });
+
+})();
+</script>
+</body>
+</html>
